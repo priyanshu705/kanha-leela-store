@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kanha Leela Store
 
-## Getting Started
+Krishna/Radha (Kanha ji) थीम वाला e-commerce store: Laddu Gopal पोशाक, श्रृंगार, मूर्तियाँ, पूजा सामग्री, भक्तों के वस्त्र और Pichwai decor। India के लिए, सिर्फ़ Cash on Delivery।
 
-First, run the development server:
+## अभी क्या बना है (MVP slice 1)
+- चार लीला themes, हर एक का अपना animated scene और रंग: `/hi` (माखन चोरी), `/hi/leela/gau-charan`, `/hi/leela/raas`, `/hi/leela/utsav`
+- Shop the look: कान्हा जी के मुकुट, पोशाक, बांसुरी, माला पर hotspots, और नीचे "इस लीला का श्रृंगार" row
+- "अपने Laddu Gopal को सजाओ" configurator, set पर 10% छूट
+- Hindi/English (`/hi`, `/en`), बांसुरी music toggle (Web Audio), brand नाम preview (यशोदा आँगन / गोकुल गली)
+- Cart और COD checkout (pincode/phone check, ₹49 COD fee)। Orders अभी browser में save होते हैं, backend बाकी है।
 
+## Run
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+फिर http://localhost:3000 खोलें।
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## आगे
+1. Supabase backend: products, orders, admin panel (`/admin`), WhatsApp order confirmation
+2. AI videos/images से scenes बदलना: देखें [docs/ai-prompts.md](docs/ai-prompts.md)
+3. असली product photos, policy pages, Cloudflare (या Vercel Pro) पर deploy
