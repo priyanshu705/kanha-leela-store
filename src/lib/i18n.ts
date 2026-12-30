@@ -126,3 +126,11 @@ export const brands = [
 export type BrandId = (typeof brands)[number]["id"];
 
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+
+/** Inline bilingual copy for page-specific text. */
+export const h = (l: Locale, hi: string, en: string) => (l === "hi" ? hi : en);
+
+export const FREE_SHIP_AT = 999;
+export const SHIP_FEE = 79;
+export const COD_FEE = 49;
+export const shippingFor = (subtotal: number) => (subtotal === 0 || subtotal >= FREE_SHIP_AT ? 0 : SHIP_FEE);

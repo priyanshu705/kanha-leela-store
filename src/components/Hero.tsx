@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -53,7 +54,7 @@ export function Hero({ theme }: { theme: Theme }) {
           <p className="lede">{tr(theme.line, lang)}</p>
           <div className="cta">
             <a className="btn" href="#look">{t.explore}</a>
-            <a className="btn ghost" href="#sajao">{t.tryOn}</a>
+            <Link className="btn ghost" href={`/${lang}/sajao`}>{t.tryOn}</Link>
           </div>
         </div>
         <div className="figure">

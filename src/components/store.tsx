@@ -1,9 +1,9 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { BrandId, Dict, Locale } from "@/lib/i18n";
-import { byId } from "@/lib/catalog";
+import { findProduct } from "@/lib/catalog";
 
-export type Line = { key: string; productId: string; size?: string; qty: number; price: number; setOf?: string[] };
+export type Line = { key: string; productId: string; size?: string; qty: number; price: number; setOf?: string[]; note?: string };
 
 type Store = {
   lang: Locale;
@@ -16,12 +16,14 @@ type Store = {
   subtotal: number;
   cartOpen: boolean;
   setCartOpen: (o: boolean) => void;
-  checkoutOpen: boolean;
-  setCheckoutOpen: (o: boolean) => void;
+  wish: string[];
+  toggleWish: (id: string) => void;
   brand: BrandId;
   setBrand: (b: BrandId) => void;
   sheet: string | null;
   openSheet: (id: string | null) => void;
+  toast: string | null;
+  say: (msg: string) => void;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -43,22 +45,32 @@ const write = (k: string, v: unknown) => {
 
 export function StoreProvider({ lang, t, children }: { lang: Locale; t: Dict; children: React.ReactNode }) {
   const [lines, setLines] = useState<Line[]>([]);
+  const [wish, setWish] = useState<string[]>([]);
   const [brand, setBrandState] = useState<BrandId>("yashoda");
   const [ready, setReady] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [sheet, openSheet] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
-    // Restore saved cart and brand preview after hydration.
+    // Restore saved cart, wishlist and brand preview after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLines(read<Line[]>("kls-cart", []).filter((l) => l.setOf || byId(l.productId)));
+    setLines(read<Line[]>("kls-cart", []).filter((l) => findProduct(l.productId)));
+    setWish(read<string[]>("kls-wish", []).filter((id) => findProduct(id)));
     setBrandState(read<BrandId>("kls-brand", "yashoda"));
     setReady(true);
   }, []);
   useEffect(() => {
     if (ready) write("kls-cart", lines);
   }, [lines, ready]);
+  useEffect(() => {
+    if (ready) write("kls-wish", wish);
+  }, [wish, ready]);
+  useEffect(() => {
+    if (!toast) return;
+    const id = setTimeout(() => setToast(null), 2200);
+    return () => clearTimeout(id);
+  }, [toast]);
 
   const add: Store["add"] = useCallback((l) => {
     const key = l.setOf ? "set-" + l.setOf.join("+") + "-" + (l.size ?? "") : l.productId + "-" + (l.size ?? "");
@@ -71,6 +83,9 @@ export function StoreProvider({ lang, t, children }: { lang: Locale; t: Dict; ch
   const setQty = useCallback((key: string, qty: number) => {
     setLines((cur) => (qty <= 0 ? cur.filter((x) => x.key !== key) : cur.map((x) => (x.key === key ? { ...x, qty } : x))));
   }, []);
+  const toggleWish = useCallback((id: string) => {
+    setWish((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
+  }, []);
   const setBrand = useCallback((b: BrandId) => {
     setBrandState(b);
     write("kls-brand", b);
@@ -82,9 +97,10 @@ export function StoreProvider({ lang, t, children }: { lang: Locale; t: Dict; ch
       clear: () => setLines([]),
       count: lines.reduce((s, l) => s + l.qty, 0),
       subtotal: lines.reduce((s, l) => s + l.qty * l.price, 0),
-      cartOpen, setCartOpen, checkoutOpen, setCheckoutOpen, brand, setBrand, sheet, openSheet,
+      cartOpen, setCartOpen, wish, toggleWish, brand, setBrand, sheet, openSheet,
+      toast, say: setToast,
     }),
-    [lang, t, lines, add, setQty, cartOpen, checkoutOpen, brand, setBrand, sheet],
+    [lang, t, lines, add, setQty, cartOpen, wish, toggleWish, brand, setBrand, sheet, toast],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

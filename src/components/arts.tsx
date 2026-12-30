@@ -119,6 +119,44 @@ export function ProductArt({ kind, colors: [a, b], className }: { kind: ArtKind;
           {[22, 38, 54, 70].map((x) => <ellipse key={x} cx={x} cy="82" rx="6" ry="3.5" fill={b} />)}
         </svg>
       );
+    case "singhasan":
+      return (
+        <svg {...p}>
+          <path d="M22 30 Q50 6 78 30 V52 H22Z" fill={a} />
+          <path d="M28 32 Q50 14 72 32 V50 H28Z" fill={b} opacity=".85" />
+          <rect x="18" y="50" width="64" height="12" rx="3" fill={a} />
+          <rect x="24" y="62" width="52" height="10" rx="2" fill="#c0392b" />
+          <path d="M24 72 V86 M76 72 V86" stroke={a} strokeWidth="5" strokeLinecap="round" />
+          <circle cx="50" cy="22" r="4" fill="#f6d365" />
+        </svg>
+      );
+    case "bell":
+      return (
+        <svg {...p}>
+          <path d="M50 10 Q58 14 56 22 L44 22 Q42 14 50 10Z" fill={b} />
+          <rect x="47" y="22" width="6" height="12" fill={a} />
+          <path d="M30 76 Q30 40 50 34 Q70 40 70 76Z" fill={a} />
+          <rect x="24" y="74" width="52" height="7" rx="3" fill={b} />
+          <circle cx="50" cy="86" r="5" fill={b} />
+        </svg>
+      );
+    case "lota":
+      return (
+        <svg {...p}>
+          <path d="M36 24 H64 L60 34 Q80 44 76 64 Q72 86 50 86 Q28 86 24 64 Q20 44 40 34Z" fill={a} />
+          <ellipse cx="50" cy="24" rx="16" ry="4" fill={b} />
+          <path d="M28 56 Q50 64 72 56" stroke={b} strokeWidth="2" fill="none" />
+        </svg>
+      );
+    case "diya":
+      return (
+        <svg {...p}>
+          <path d="M50 26 Q42 40 50 52 Q58 40 50 26" fill={b} />
+          <path d="M18 56 Q50 54 82 56 Q78 76 50 78 Q22 76 18 56Z" fill={a} />
+          <path d="M18 56 Q50 64 82 56" stroke="#9a6b12" strokeWidth="2" fill="none" />
+          <path d="M40 78 H60 L64 86 H36Z" fill={a} />
+        </svg>
+      );
     case "tee":
       return (
         <svg {...p}>
